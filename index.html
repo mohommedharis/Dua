@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Adhkar</title>
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+body {
+    margin: 0;
+    font-family: system-ui;
+    background: #eef2f7;
+}
+
+header {
+    background: #1f2d3d;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 20px;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+}
+
+button {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    background: #3498db;
+    color: white;
+}
+
+.active { background: #27ae60; }
+
+.dua {
+    background: white;
+    margin: 10px;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.arabic {
+    direction: rtl;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.translation { font-size: 14px; color: #444; }
+
+.counter {
+    margin-top: 10px;
+}
+
+.count {
+    font-size: 18px;
+}
+
+.counter button {
+    margin-top: 5px;
+    padding: 8px;
+    border-radius: 6px;
+    background: #2ecc71;
+}
+
+.reset { background: #e74c3c !important; }
+
+.hidden { display: none; }
+</style>
+</head>
+
+<body>
+
+<header>📿 Daily Adhkar</header>
+
+<div class="buttons">
+<button id="morningBtn" onclick="show('morning')">🌅 Morning</button>
+<button id="eveningBtn" onclick="show('evening')">🌙 Evening</button>
+</div>
+
+<div id="morning">
+
+<div class="dua">
+<div class="arabic">
+اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ... (آية الكرسي كاملة)
+</div>
+<div class="translation">Ayat-ul-Kursi (1x)</div>
+<div class="counter">
+<div class="count" id="c1">0 / 1</div>
+<button onclick="inc('c1',1)">📿 Count</button>
+<button class="reset" onclick="reset('c1',1)">Reset</button>
+</div>
+</div>
+
+<div class="dua">
+<div class="arabic">
+قُلْ هُوَ اللَّهُ أَحَدٌ... (الإخلاص كاملة)
+</div>
+<div class="translation">Surah Ikhlas (3x)</div>
+<div class="counter">
+<div class="count" id="c2">0 / 3</div>
+<button onclick="inc('c2',3)">📿 Count</button>
+<button class="reset" onclick="reset('c2',3)">Reset</button>
+</div>
+</div>
+
+<div class="dua">
+<div class="arabic">
+بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ...
+</div>
+<div class="translation">Protection dua (3x)</div>
+<div class="counter">
+<div class="count" id="c3">0 / 3</div>
+<button onclick="inc('c3',3)">📿 Count</button>
+<button class="reset" onclick="reset('c3',3)">Reset</button>
+</div>
+</div>
+
+<div class="dua">
+<div class="arabic">
+رَضِيتُ بِاللَّهِ رَبًّا وَبِالإِسْلَامِ دِينًا وَبِمُحَمَّدٍ ﷺ نَبِيًّا
+</div>
+<div class="translation">Raditu Billah (3x)</div>
+<div class="counter">
+<div class="count" id="c4">0 / 3</div>
+<button onclick="inc('c4',3)">📿 Count</button>
+<button class="reset" onclick="reset('c4',3)">Reset</button>
+</div>
+</div>
+
+<div class="dua">
+<div class="arabic">
+اللّهُمَّ إِنِّي أَسْأَلُكَ العَفْوَ وَالعَافِيَةَ...
+</div>
+<div class="translation">Well-being dua</div>
+<div class="counter">
+<div class="count" id="c5">0 / 1</div>
+<button onclick="inc('c5',1)">📿 Count</button>
+<button class="reset" onclick="reset('c5',1)">Reset</button>
+</div>
+</div>
+
+</div>
+
+<div id="evening" class="hidden">
+
+<div class="dua">
+<div class="arabic">
+أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ...
+</div>
+<div class="translation">Evening opening dua</div>
+<div class="counter">
+<div class="count" id="c6">0 / 1</div>
+<button onclick="inc('c6',1)">📿 Count</button>
+<button class="reset" onclick="reset('c6',1)">Reset</button>
+</div>
+</div>
+
+<div class="dua">
+<div class="arabic">
+حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ...
+</div>
+<div class="translation">Hasbiya Allah (7x)</div>
+<div class="counter">
+<div class="count" id="c7">0 / 7</div>
+<button onclick="inc('c7',7)">📿 Count</button>
+<button class="reset" onclick="reset('c7',7)">Reset</button>
+</div>
+</div>
+
+</div>
+
+<script>
+function show(section){
+    document.getElementById('morning').classList.add('hidden');
+    document.getElementById('evening').classList.add('hidden');
+    document.getElementById(section).classList.remove('hidden');
+}
+
+function inc(id, max){
+    let el = document.getElementById(id);
+    let [count] = el.innerText.split('/');
+    count = parseInt(count) + 1;
+    if(count > max) count = max;
+    el.innerText = count + " / " + max;
+}
+
+function reset(id, max){
+    document.getElementById(id).innerText = "0 / " + max;
+}
+
+// register service worker
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+}
+</script>
+
+</body>
+</html>
